@@ -1,0 +1,56 @@
+{
+  "name": "unified-academic-hub",
+  "version": "1.0.0",
+  "description": "Unified Academic Hub - Desktop Application",
+  "author": "Nova",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev:backend": "cd backend && venv\\Scripts\\python -m uvicorn app.main:app --host 127.0.0.1 --port 8765",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:backend": "cd backend && venv\\Scripts\\python -m PyInstaller --noconfirm --onedir --name nova-backend --distpath build/dist --workpath build/work --specpath build --collect-submodules uvicorn --collect-submodules app --hidden-import tzdata --console run_backend.py",
+    "dist": "npm run build:frontend && npm run build:backend && electron-builder --win nsis",
+    "electron": "electron electron/main.cjs",
+    "app": "electron electron/main.cjs",
+    "app:dev": "concurrently -n \"FRONTEND,ELECTRON\" -c \"magenta,cyan\" \"npm run dev:frontend\" \"wait-on http://127.0.0.1:5173 && npm run electron\""
+  },
+  "build": {
+    "appId": "com.nova.academichub",
+    "productName": "Nova Academic Hub",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**",
+      "frontend/dist/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/build/dist/nova-backend",
+        "to": "backend"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Nova Academic Hub",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    }
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "electron": "^34.2.0",
+    "electron-builder": "^26.18.0",
+    "wait-on": "^8.0.2"
+  }
+}
