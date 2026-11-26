@@ -140,3 +140,9 @@ npm run dist
 | `frontend/` | The interface (React + Vite + Tailwind) |
 | `backend/` | Local API and database (Python + FastAPI + SQLite), served on `127.0.0.1:8765` |
 | `build/` | App icon |
+
+---
+
+## License
+
+[MIT](LICENSE): free to use, modify and share, with no warranty.
