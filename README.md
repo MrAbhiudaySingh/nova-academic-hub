@@ -17,7 +17,7 @@ Nova is a Windows desktop app for students. It pulls your **Camu** attendance an
 ## Install
 
 1. Go to the [**Releases**](https://github.com/MrAbhiudaySingh/nova-academic-hub/releases/latest) page.
-2. Download **`Nova Academic Hub Setup x.y.z.exe`** (the newest version).
+2. Download **`Nova-Academic-Hub-Setup-x.y.z.exe`** (the newest version, under **Assets**).
 3. Run it. Choose where to install, and it adds Desktop and Start Menu shortcuts.
 
 **"Windows protected your PC"?** The installer isn't code-signed yet, so Windows SmartScreen warns about it. Click **More info → Run anyway**.
